@@ -1,0 +1,1560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FTS AI Course — Build a Tested Betting System in 10 Days</title>
+<meta name="description" content="A 5-session live course where you'll build, backtest, and document a complete betting system from your FTS data using AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Open+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy-deep: #0B1628;
+  --navy: #162544;
+  --navy-mid: #1B2F52;
+  --gold: #D4A843;
+  --gold-hover: #C09735;
+  --gold-light: rgba(212, 168, 67, 0.12);
+  --cyan: #22A7D3;
+  --coral: #E67E3C;
+  --text-dark: #2C3E5A;
+  --text-mid: #5A6B82;
+  --text-light: #B8C4D4;
+  --text-on-dark: #CDD6E1;
+  --bg-light: #F4F6F9;
+  --bg-white: #FFFFFF;
+  --border: #E2E6EC;
+  --teal-dark: #0D3B3B;
+  --teal: #145454;
+  --green-check: #3ABDA5;
+  --font-display: 'Oswald', sans-serif;
+  --font-body: 'Open Sans', -apple-system, sans-serif;
+  --max-width: 860px;
+  --max-width-wide: 1080px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+::selection { background: var(--gold); color: var(--navy-deep); }
+
+html { scroll-behavior: smooth; scroll-padding-top: 2rem; }
+
+body {
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--text-dark);
+  background: var(--bg-white);
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+
+/* ========================================
+   UTILITY
+   ======================================== */
+
+.container { max-width: var(--max-width); margin: 0 auto; padding: 0 24px; }
+.container--wide { max-width: var(--max-width-wide); margin: 0 auto; padding: 0 24px; }
+
+.section { padding: 80px 0; }
+.section--lg { padding: 100px 0; }
+
+.prehead {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--coral);
+  margin-bottom: 12px;
+}
+
+.prehead--cyan { color: var(--cyan); }
+
+.heading-xl {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--text-dark);
+}
+
+.heading-lg {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text-dark);
+}
+
+.heading-lg em, .heading-xl em {
+  font-style: normal;
+  color: var(--cyan);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 36px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  border: 2px solid transparent;
+}
+
+.btn--gold {
+  background: var(--gold);
+  color: var(--navy-deep);
+  border-color: var(--gold);
+}
+
+.btn--gold:hover {
+  background: var(--gold-hover);
+  border-color: var(--gold-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 20px rgba(212, 168, 67, 0.3);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--text-light);
+  border-color: rgba(255,255,255,0.25);
+}
+
+.btn--ghost:hover {
+  border-color: rgba(255,255,255,0.5);
+  color: #fff;
+}
+
+.btn--ghost-dark {
+  background: transparent;
+  color: var(--text-dark);
+  border-color: var(--border);
+}
+
+.btn--ghost-dark:hover {
+  border-color: var(--text-mid);
+  color: var(--text-dark);
+}
+
+/* ========================================
+   HEADER
+   ======================================== */
+
+.header {
+  padding: 20px 0;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+}
+
+.header__inner {
+  max-width: var(--max-width-wide);
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+  letter-spacing: 0.05em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo__icon {
+  width: 36px;
+  height: 36px;
+  background: var(--gold);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.header__cta {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--gold);
+  text-decoration: none;
+  padding: 8px 20px;
+  border: 1.5px solid var(--gold);
+  border-radius: 6px;
+  transition: all 0.25s ease;
+}
+
+.header__cta:hover {
+  background: var(--gold);
+  color: var(--navy-deep);
+}
+
+/* ========================================
+   HERO
+   ======================================== */
+
+.hero {
+  background: linear-gradient(170deg, var(--navy-deep) 0%, var(--navy) 50%, #1a2d50 100%);
+  padding: 140px 0 80px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(ellipse at 30% 20%, rgba(34, 167, 211, 0.06) 0%, transparent 60%),
+              radial-gradient(ellipse at 70% 80%, rgba(212, 168, 67, 0.04) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.hero .container { position: relative; z-index: 1; }
+
+.hero__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 100px;
+  padding: 8px 20px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  margin-bottom: 32px;
+}
+
+.hero__badge::before {
+  content: '✦';
+  color: var(--gold);
+}
+
+.hero__headline {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5.5vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1.12;
+  color: #fff;
+  max-width: 780px;
+  margin: 0 auto 24px;
+}
+
+.hero__headline em {
+  font-style: normal;
+  color: var(--gold);
+}
+
+.hero__deck {
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--text-light);
+  max-width: 620px;
+  margin: 0 auto 40px;
+}
+
+.hero__sessions {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+
+.session-pill {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  padding: 10px 16px;
+  text-align: center;
+  min-width: 130px;
+}
+
+.session-pill__label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  display: block;
+}
+
+.session-pill__date {
+  font-size: 11px;
+  color: var(--text-light);
+  display: block;
+  margin-top: 2px;
+}
+
+.hero__ctas {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 48px;
+}
+
+.hero__details {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  flex-wrap: wrap;
+  padding-top: 32px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.hero__detail {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-light);
+}
+
+.hero__detail-icon {
+  font-size: 14px;
+}
+
+/* ========================================
+   LEAD
+   ======================================== */
+
+.lead {
+  padding: 80px 0;
+  background: var(--bg-white);
+}
+
+.lead__content {
+  max-width: 680px;
+}
+
+.lead__content p {
+  margin-bottom: 20px;
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--text-dark);
+}
+
+.lead__content p:first-child {
+  font-size: 19px;
+  color: var(--text-dark);
+}
+
+.lead__content p strong {
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.lead__tagline {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-style: normal;
+  color: var(--navy);
+  margin-top: 32px;
+  margin-bottom: 36px;
+  padding-left: 20px;
+  border-left: 3px solid var(--gold);
+}
+
+.lead__cta { margin-top: 40px; }
+
+/* ========================================
+   STORY
+   ======================================== */
+
+.story {
+  padding: 80px 0;
+  background: var(--bg-light);
+}
+
+.story__content {
+  max-width: 680px;
+}
+
+.story__content p {
+  margin-bottom: 20px;
+  line-height: 1.75;
+}
+
+.story__highlight {
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.story__break {
+  display: block;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--navy);
+  margin: 28px 0;
+}
+
+.pullquote {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-style: normal;
+  color: var(--navy);
+  padding: 32px 0;
+  margin: 32px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+}
+
+.story__closer {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+/* ========================================
+   SESSIONS
+   ======================================== */
+
+.sessions {
+  padding: 80px 0;
+  background: var(--bg-white);
+}
+
+.sessions__intro {
+  max-width: 600px;
+  margin-bottom: 48px;
+}
+
+.sessions__intro p {
+  color: var(--text-mid);
+  margin-top: 12px;
+}
+
+.session-card {
+  display: flex;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 24px;
+  background: var(--bg-white);
+  transition: box-shadow 0.3s ease;
+}
+
+.session-card:hover {
+  box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+}
+
+.session-card__stripe {
+  width: 72px;
+  min-width: 72px;
+  background: var(--navy);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 0;
+}
+
+.session-card__number {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.session-card__number-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  margin-top: 2px;
+}
+
+.session-card__body {
+  padding: 28px 32px;
+  flex: 1;
+}
+
+.session-card__date {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--coral);
+  background: rgba(230, 126, 60, 0.08);
+  padding: 4px 12px;
+  border-radius: 100px;
+  margin-bottom: 10px;
+}
+
+.session-card__title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 10px;
+}
+
+.session-card__desc {
+  color: var(--text-mid);
+  font-size: 15px;
+  line-height: 1.65;
+  margin-bottom: 16px;
+}
+
+.session-card__outcomes {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.session-card__outcomes li {
+  position: relative;
+  padding-left: 22px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--text-dark);
+}
+
+.session-card__outcomes li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--cyan);
+  opacity: 0.5;
+}
+
+/* ========================================
+   BONUS
+   ======================================== */
+
+.bonus-card {
+  background: linear-gradient(145deg, var(--teal-dark), var(--teal));
+  border-radius: 16px;
+  padding: 40px;
+  margin-top: 32px;
+  position: relative;
+  overflow: hidden;
+}
+
+.bonus-card::before {
+  content: '';
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 160px;
+  height: 160px;
+  background: rgba(255,255,255,0.03);
+  border-radius: 50%;
+}
+
+.bonus-card__icon { font-size: 28px; margin-bottom: 16px; }
+
+.bonus-card__title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 12px;
+}
+
+.bonus-card__date {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  background: rgba(255,255,255,0.12);
+  padding: 6px 14px;
+  border-radius: 6px;
+  margin-bottom: 16px;
+}
+
+.bonus-card__text {
+  color: rgba(255,255,255,0.75);
+  font-size: 15px;
+  line-height: 1.7;
+  max-width: 600px;
+}
+
+/* ========================================
+   MID CTA
+   ======================================== */
+
+.mid-cta {
+  background: var(--navy);
+  padding: 64px 0;
+  text-align: center;
+}
+
+.mid-cta__text {
+  font-family: var(--font-display);
+  font-size: 24px;
+  color: #fff;
+  margin-bottom: 28px;
+}
+
+/* ========================================
+   TOOLKIT
+   ======================================== */
+
+.toolkit {
+  padding: 80px 0;
+  background: linear-gradient(170deg, var(--navy-deep), var(--navy));
+}
+
+.toolkit .prehead { color: var(--coral); }
+
+.toolkit .heading-lg { color: #fff; margin-bottom: 8px; }
+
+.toolkit__subtitle {
+  color: var(--text-light);
+  margin-bottom: 48px;
+  font-size: 16px;
+}
+
+.toolkit__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.toolkit-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 12px;
+  padding: 24px;
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.toolkit-card:hover {
+  border-color: rgba(255,255,255,0.14);
+  background: rgba(255,255,255,0.06);
+}
+
+.toolkit-card__icon {
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+
+.toolkit-card__title {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 8px;
+}
+
+.toolkit-card__desc {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--text-light);
+}
+
+/* ========================================
+   SUPPORT
+   ======================================== */
+
+.support {
+  padding: 64px 0;
+  background: var(--navy-deep);
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+.support .heading-lg { color: #fff; margin-bottom: 32px; }
+
+.support__items {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.support-item {
+  padding: 24px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 10px;
+}
+
+.support-item__title {
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 6px;
+  font-size: 15px;
+}
+
+.support-item__desc {
+  font-size: 14px;
+  color: var(--text-light);
+  line-height: 1.6;
+}
+
+/* ========================================
+   SOCIAL PROOF
+   ======================================== */
+
+.social-proof {
+  padding: 72px 0;
+  background: var(--bg-white);
+  text-align: center;
+}
+
+.social-proof__label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--coral);
+  margin-bottom: 16px;
+}
+
+.social-proof__stat {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.25;
+  max-width: 600px;
+  margin: 0 auto 16px;
+}
+
+.social-proof__stat span {
+  color: var(--cyan);
+}
+
+.social-proof__note {
+  font-size: 18px;
+  color: var(--text-mid);
+  font-style: normal;
+}
+
+/* ========================================
+   PRICING
+   ======================================== */
+
+.pricing {
+  padding: 80px 0;
+  background: var(--bg-light);
+}
+
+.pricing__intro {
+  max-width: 640px;
+  margin-bottom: 48px;
+}
+
+.pricing__intro p {
+  margin-top: 16px;
+  color: var(--text-mid);
+  line-height: 1.7;
+}
+
+.pricing-card {
+  max-width: 520px;
+  margin: 0 auto;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+  background: var(--bg-white);
+}
+
+.pricing-card__header {
+  background: var(--navy);
+  padding: 32px 36px;
+}
+
+.pricing-card__tier {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pricing-card__tier::before { content: '★'; }
+
+.pricing-card__name {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: #fff;
+  margin: 6px 0;
+}
+
+.pricing-card__price {
+  font-family: var(--font-display);
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.pricing-card__note {
+  font-size: 13px;
+  color: var(--text-light);
+  margin-top: 4px;
+}
+
+.pricing-card__body {
+  padding: 32px 36px;
+}
+
+.pricing-card__features {
+  list-style: none;
+  margin-bottom: 32px;
+}
+
+.pricing-card__features li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--bg-light);
+  font-size: 15px;
+  color: var(--text-dark);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pricing-card__features li::before {
+  content: '✓';
+  color: var(--green-check);
+  font-weight: 700;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+.pricing-card__cta {
+  width: 100%;
+  text-align: center;
+}
+
+.pricing-card__urgency {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-mid);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px;
+  background: var(--bg-light);
+  border-radius: 8px;
+}
+
+.pricing-card__urgency::before {
+  content: '⏳';
+  font-size: 14px;
+}
+
+/* ========================================
+   GUARANTEE
+   ======================================== */
+
+.guarantee {
+  padding: 64px 0;
+  background: var(--bg-white);
+  text-align: center;
+}
+
+.guarantee__icon {
+  font-size: 40px;
+  margin-bottom: 16px;
+}
+
+.guarantee__title {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 16px;
+}
+
+.guarantee__text {
+  max-width: 580px;
+  margin: 0 auto;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--text-mid);
+}
+
+.guarantee__text + .guarantee__text {
+  margin-top: 16px;
+}
+
+/* ========================================
+   FAQ
+   ======================================== */
+
+.faq {
+  padding: 80px 0;
+  background: var(--bg-light);
+}
+
+.faq .heading-lg { margin-bottom: 40px; }
+
+.faq__list {
+  max-width: 700px;
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--border);
+}
+
+.faq-item:first-child { border-top: 1px solid var(--border); }
+
+.faq-item__question {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-dark);
+  text-align: left;
+  gap: 16px;
+}
+
+.faq-item__question:hover { color: var(--navy); }
+
+.faq-item__icon {
+  font-size: 20px;
+  color: var(--text-mid);
+  transition: transform 0.3s ease;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.faq-item.is-open .faq-item__icon { transform: rotate(45deg); }
+
+.faq-item__answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease, padding 0.35s ease;
+}
+
+.faq-item.is-open .faq-item__answer {
+  max-height: 300px;
+  padding-bottom: 20px;
+}
+
+.faq-item__answer p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text-mid);
+}
+
+/* ========================================
+   FINAL CTA
+   ======================================== */
+
+.final-cta {
+  padding: 80px 0;
+  background: linear-gradient(170deg, var(--navy-deep), var(--navy));
+  text-align: center;
+}
+
+.final-cta__headline {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  color: #fff;
+  max-width: 540px;
+  margin: 0 auto 12px;
+  line-height: 1.3;
+}
+
+.final-cta__sub {
+  color: var(--text-light);
+  font-size: 16px;
+  margin-bottom: 32px;
+}
+
+.final-cta .hero__details {
+  margin-top: 40px;
+}
+
+/* ========================================
+   FOOTER
+   ======================================== */
+
+.footer {
+  padding: 32px 0;
+  background: var(--navy-deep);
+  border-top: 1px solid rgba(255,255,255,0.06);
+  text-align: center;
+}
+
+.footer__text {
+  font-size: 13px;
+  color: var(--text-light);
+  opacity: 0.6;
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+
+@media (max-width: 900px) {
+  .toolkit__grid { grid-template-columns: repeat(2, 1fr); }
+  .support__items { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 680px) {
+  .section { padding: 56px 0; }
+  .hero { padding: 120px 0 56px; }
+
+  .session-card { flex-direction: column; }
+  .session-card__stripe {
+    width: 100%;
+    min-width: 100%;
+    flex-direction: row;
+    gap: 8px;
+    padding: 14px 24px;
+    justify-content: flex-start;
+  }
+  .session-card__number { font-size: 20px; }
+  .session-card__number-label { margin-top: 0; }
+  .session-card__body { padding: 20px 24px; }
+
+  .toolkit__grid { grid-template-columns: 1fr; }
+
+  .hero__sessions { gap: 6px; }
+  .session-pill { min-width: 0; flex: 1; padding: 8px 10px; }
+  .session-pill__label { font-size: 12px; }
+  .session-pill__date { font-size: 10px; }
+
+  .hero__details { gap: 16px; }
+
+  .pricing-card__header, .pricing-card__body { padding: 24px; }
+
+  .bonus-card { padding: 28px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header__inner">
+    <a href="#" class="logo">
+      <span class="logo__icon">⚽</span>
+      FTS INCOME
+    </a>
+    <a href="#pricing" class="header__cta">Join the Course</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero__badge">Exclusive to FTS Ultimate &amp; Advanced Members</div>
+
+    <h1 class="hero__headline">Build a Tested, Rules-Based Betting System From Your FTS Data — <em>In 10 Days, Using AI</em></h1>
+
+    <p class="hero__deck">A 5-session live course where you'll build, backtest, and document a complete system with a daily process that takes minutes. Not theory. You'll finish with something you can run tomorrow morning.</p>
+
+    <div class="hero__sessions">
+      <div class="session-pill">
+        <span class="session-pill__label">Session 1</span>
+        <span class="session-pill__date">Sun 23 Mar · 7.15pm</span>
+      </div>
+      <div class="session-pill">
+        <span class="session-pill__label">Session 2</span>
+        <span class="session-pill__date">Mon 24 Mar · 7.15pm</span>
+      </div>
+      <div class="session-pill">
+        <span class="session-pill__label">Session 3</span>
+        <span class="session-pill__date">Thu 27 Mar · 7.15pm</span>
+      </div>
+      <div class="session-pill">
+        <span class="session-pill__label">Session 4</span>
+        <span class="session-pill__date">Mon 31 Mar · 7.15pm</span>
+      </div>
+      <div class="session-pill">
+        <span class="session-pill__label">Session 5</span>
+        <span class="session-pill__date">Tue 1 Apr · 7.15pm</span>
+      </div>
+    </div>
+
+    <div class="hero__ctas">
+      <a href="#pricing" class="btn btn--gold">Save My Spot — £399</a>
+      <a href="#sessions" class="btn btn--ghost">See What's Covered</a>
+    </div>
+
+    <div class="hero__details">
+      <span class="hero__detail"><span class="hero__detail-icon">🔴</span> Live online, easy to access</span>
+      <span class="hero__detail"><span class="hero__detail-icon">🎬</span> Every session recorded</span>
+      <span class="hero__detail"><span class="hero__detail-icon">📅</span> Feedback session 24th April</span>
+    </div>
+  </div>
+</section>
+
+<!-- LEAD -->
+<section class="lead">
+  <div class="container">
+    <div class="lead__content">
+      <p>You're paying for some of the best football data available. You know it works. You've seen the columns, the models, the ELO ratings.</p>
+
+      <p>But you probably still don't have a documented, tested system you'd bet your bankroll on.</p>
+
+      <p>Not because the data isn't good enough. Because turning thousands of rows of match data into a set of repeatable rules is hard, especially when you're fitting it around a job, a family, and the hour a day you can give to this.</p>
+
+      <p>Over 5 live sessions (March 23 - April 1), you'll use AI to do what used to take an entire season of manual work: form a hypothesis, build a model, stress-test it across a thousand scenarios, and document every rule. You'll finish with a system you trust and can run in minutes each morning.</p>
+
+      <div class="lead__tagline">You won't sit through lectures about AI. You'll use it to build your system.</div>
+
+      <div class="lead__cta">
+        <a href="#pricing" class="btn btn--gold">Save My Spot — Founding Member Price</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="story">
+  <div class="container">
+    <div class="story__content">
+      <p class="prehead">From Ian Erskine</p>
+      <h2 class="heading-lg" style="margin-bottom: 28px;">Why I Built This Course</h2>
+
+      <p>I've been running FTS for years. And I've watched the same thing happen over and over.</p>
+
+      <p>A member signs up. Gets access to the data — the columns, the models, the odds, the ELO ratings. They're excited. They start digging in.</p>
+
+      <p><span class="story__highlight">Then they go in circles.</span></p>
+
+      <p>They find something that looks promising in the goals market. Test it for a few weeks. Doesn't quite hold up. They try a different angle. Different league. Different approach. Before they know it, the season's nearly done and they're back where they started, with a spreadsheet full of data and nothing written down.</p>
+
+      <p>I've tried to fix this. I added more leagues, more columns, more pre-built systems. I ran Q&A sessions. Wrote guides. Published example strategies.</p>
+
+      <p>None of it solved the real problem.</p>
+
+      <p>The data was fine. The problem was turning it into a daily process people would follow.</p>
+
+      <p>Then I started using AI — specifically Claude — to analyse FTS data. The speed difference was immediate.</p>
+
+      <p>Work that used to take me hours took minutes. I could test a hypothesis, run it through a thousand Monte Carlo scenarios, and have a documented set of rules by the end of the day. Not a rough idea scribbled on the back of an envelope. A proper system: entry criteria, exit conditions, staking logic, daily process. Written down. Backtested. Ready to run.</p>
+
+      <p>I showed a few members what I'd built. Same reaction every time:</p>
+
+      <div class="pullquote">"Can you teach me how to do this with my data?"</div>
+
+      <p class="story__closer">That's what this course is.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SESSIONS -->
+<section class="sessions" id="sessions">
+  <div class="container--wide">
+    <div class="sessions__intro">
+      <p class="prehead">Course Structure</p>
+      <h2 class="heading-lg"><em>5 Sessions. One Complete System.</em></h2>
+      <p>Each session builds on the last. By Session 5, you have everything you need to operate independently.</p>
+    </div>
+
+    <div class="session-card">
+      <div class="session-card__stripe">
+        <span class="session-card__number">01</span>
+        <span class="session-card__number-label">Session</span>
+      </div>
+      <div class="session-card__body">
+        <span class="session-card__date">Sunday 23 March · 7.15pm</span>
+        <h3 class="session-card__title">Know What Your Data Is Telling You</h3>
+        <p class="session-card__desc">Before you build anything, you need to understand what your FTS data means. Most people skip this step, and it's why their systems fall apart three weeks in.</p>
+        <ul class="session-card__outcomes">
+          <li>Which FTS columns matter for your market, and which ones are noise</li>
+          <li>Your first testable hypothesis — not a hunch, but a specific, falsifiable idea</li>
+          <li>The exact AI prompts that turn raw data into structured analysis you can act on</li>
+          <li>How to spot confirmation bias in your own thinking before it costs you money</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="session-card">
+      <div class="session-card__stripe">
+        <span class="session-card__number">02</span>
+        <span class="session-card__number-label">Session</span>
+      </div>
+      <div class="session-card__body">
+        <span class="session-card__date">Monday 24 March · 7.15pm</span>
+        <h3 class="session-card__title">Find Your Edge</h3>
+        <p class="session-card__desc">This is where "I think this might work" becomes "here's where my edge is, and I can prove it."</p>
+        <ul class="session-card__outcomes">
+          <li>A working model that spots value, not just patterns that look good in hindsight</li>
+          <li>A stress-testing process that tells you whether your edge is real or noise</li>
+          <li>Your edge defined precisely enough to explain in two sentences</li>
+          <li>An honest view of what "profitable" means once you account for variance</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="session-card">
+      <div class="session-card__stripe">
+        <span class="session-card__number">03</span>
+        <span class="session-card__number-label">Session</span>
+      </div>
+      <div class="session-card__body">
+        <span class="session-card__date">Thursday 27 March · 7.15pm</span>
+        <h3 class="session-card__title">Turn Your Edge Into a System</h3>
+        <p class="session-card__desc">An edge isn't a system. This session turns what you've found into a set of rules you can follow without second-guessing yourself.</p>
+        <ul class="session-card__outcomes">
+          <li>A fully documented system that someone else could run on your behalf</li>
+          <li>Entry and exit rules that remove "should I, shouldn't I?" from your mornings</li>
+          <li>Staking logic matched to your bankroll and risk tolerance</li>
+          <li>The difference between a system that works on paper and one that works when real money is on the line</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="session-card">
+      <div class="session-card__stripe">
+        <span class="session-card__number">04</span>
+        <span class="session-card__number-label">Session</span>
+      </div>
+      <div class="session-card__body">
+        <span class="session-card__date">Monday 31 March · 7.15pm</span>
+        <h3 class="session-card__title">Test It Before You Trust It</h3>
+        <p class="session-card__desc">This is where most people's systems collapse because they've never properly stress-tested them. You'll test yours against a thousand scenarios before you put a penny at risk.</p>
+        <ul class="session-card__outcomes">
+          <li>A full backtest against historical FTS data (not cherry-picked results that tell you what you want to hear)</li>
+          <li>Monte Carlo simulation results: your system tested across 1,000 different scenarios</li>
+          <li>Your worst-case drawdown, and whether you can stomach it</li>
+          <li>A forward-testing process to confirm your backtest wasn't a fluke</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="session-card">
+      <div class="session-card__stripe">
+        <span class="session-card__number">05</span>
+        <span class="session-card__number-label">Session</span>
+      </div>
+      <div class="session-card__body">
+        <span class="session-card__date">Tuesday 1 April · 7.15pm · Extended + Live Q&A</span>
+        <h3 class="session-card__title">Make It Run in Minutes a Day</h3>
+        <p class="session-card__desc">A system only works if you run it. This session turns everything you've built into a daily process that fits your real life.</p>
+        <ul class="session-card__outcomes">
+          <li>Your exact morning workflow: what to check, what to act on, how long it takes</li>
+          <li>A results tracker that shows whether your system is performing, drifting, or broken</li>
+          <li>Your 90-day plan for refining and improving based on live results</li>
+          <li>Extended Q&A — bring your system and we'll pressure-test it together</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- BONUS -->
+    <div class="bonus-card">
+      <div class="bonus-card__icon">📊</div>
+      <h3 class="bonus-card__title">Bonus: Live Feedback Session</h3>
+      <div class="bonus-card__date">Thursday 24 April · 7.15pm</div>
+      <p class="bonus-card__text">Three weeks after the course ends, we come back together. By then you'll have been running your system with real data in real markets. We'll go through your results and adjust what needs fixing.</p>
+      <p class="bonus-card__text" style="margin-top: 12px;">Most courses skip this part. I include it because systems always need adjusting after a few weeks of live use. That's where the real learning happens.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MID CTA -->
+<section class="mid-cta">
+  <div class="container">
+    <p class="mid-cta__text">5 live sessions. 10 days. One complete system.</p>
+    <a href="#pricing" class="btn btn--gold">Join the Founding Cohort — £399</a>
+  </div>
+</section>
+
+<!-- TOOLKIT -->
+<section class="toolkit">
+  <div class="container--wide">
+    <p class="prehead">Your Complete Toolkit</p>
+    <h2 class="heading-lg">Everything You Need to Build, Test, and Run Your System</h2>
+    <p class="toolkit__subtitle">Available to download from the course portal.</p>
+
+    <div class="toolkit__grid">
+      <div class="toolkit-card">
+        <div class="toolkit-card__icon">📋</div>
+        <h3 class="toolkit-card__title">FTS Prompt Library</h3>
+        <p class="toolkit-card__desc">20+ prompts purpose-built for FTS data. Copy, paste, adjust to your market. These are the same prompts I use.</p>
+      </div>
+      <div class="toolkit-card">
+        <div class="toolkit-card__icon">📐</div>
+        <h3 class="toolkit-card__title">Model Construction Template</h3>
+        <p class="toolkit-card__desc">Step-by-step framework so you don't miss anything when building your model.</p>
+      </div>
+      <div class="toolkit-card">
+        <div class="toolkit-card__icon">📄</div>
+        <h3 class="toolkit-card__title">System Rules Document</h3>
+        <p class="toolkit-card__desc">Forces you to write down every rule. No more "I kind of know my system in my head".</p>
+      </div>
+      <div class="toolkit-card">
+        <div class="toolkit-card__icon">📈</div>
+        <h3 class="toolkit-card__title">Professional Results Sheet</h3>
+        <p class="toolkit-card__desc">Track performance properly, spot drift early, know when something needs fixing.</p>
+      </div>
+      <div class="toolkit-card">
+        <div class="toolkit-card__icon">🎯</div>
+        <h3 class="toolkit-card__title">Monte Carlo Prompt Pack</h3>
+        <p class="toolkit-card__desc">Run 1,000-scenario stress tests on any system you build, any time you want.</p>
+      </div>
+      <div class="toolkit-card">
+        <div class="toolkit-card__icon">🧮</div>
+        <h3 class="toolkit-card__title">Staking Calculator</h3>
+        <p class="toolkit-card__desc">Match your stakes to your bankroll without guessing.</p>
+      </div>
+      <div class="toolkit-card">
+        <div class="toolkit-card__icon">✅</div>
+        <h3 class="toolkit-card__title">Daily Workflow Checklist</h3>
+        <p class="toolkit-card__desc">Your morning process, step by step, so it becomes automatic.</p>
+      </div>
+      <div class="toolkit-card">
+        <div class="toolkit-card__icon">🗓️</div>
+        <h3 class="toolkit-card__title">90-Day Action Plan</h3>
+        <p class="toolkit-card__desc">What to do after the course to keep improving.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUPPORT -->
+<section class="support">
+  <div class="container--wide">
+    <h2 class="heading-lg">90 Days of Support After the Course</h2>
+    <p style="color: var(--text-light); margin-bottom: 32px;">The sessions run March 23 to April 1. But you're not on your own after that.</p>
+
+    <div class="support__items">
+      <div class="support-item">
+        <p class="support-item__title">90-day private support group</p>
+        <p class="support-item__desc">Ask questions, share progress, get help when you're stuck.</p>
+      </div>
+      <div class="support-item">
+        <p class="support-item__title">2 monthly group review calls</p>
+        <p class="support-item__desc">Troubleshoot systems and compare notes.</p>
+      </div>
+      <div class="support-item">
+        <p class="support-item__title">Founding member status</p>
+        <p class="support-item__desc">First cohort. This group stays small.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF -->
+<section class="social-proof">
+  <div class="container">
+    <p class="social-proof__label">Why This Course Exists</p>
+    <p class="social-proof__stat">We surveyed 1,528 FTS members. <span>AI training came back as the #1 request. 34%.</span></p>
+    <p class="social-proof__note">This course exists because you asked for it.</p>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="container">
+    <div class="pricing__intro">
+      <p class="prehead">The Investment</p>
+      <h2 class="heading-lg"><em>Months of trial and error. Compressed into 10 days.</em></h2>
+      <p>You could work this out on your own. Some members are trying. But piecing together AI workflows, testing different approaches, building a model, and documenting a full system from scratch takes months of trial and error. Most people run out of season before they get there.</p>
+      <p>This course compresses that into 10 days. You get the prompts I already use, the templates I've already built, and the testing process I've already refined.</p>
+    </div>
+
+    <div class="pricing-card">
+      <div class="pricing-card__header">
+        <div class="pricing-card__tier">Founding Member</div>
+        <div class="pricing-card__name">First Cohort Only</div>
+        <div class="pricing-card__price">£399</div>
+        <div class="pricing-card__note">Limited places · Closes soon</div>
+      </div>
+      <div class="pricing-card__body">
+        <ul class="pricing-card__features">
+          <li>All 5 live sessions (recorded, available from the course portal)</li>
+          <li>Complete toolkit and template library</li>
+          <li>Live feedback session (April 24)</li>
+          <li>90-day support group</li>
+          <li>2 monthly review calls</li>
+          <li>Founding member recognition</li>
+        </ul>
+        <a href="#" class="btn btn--gold pricing-card__cta">Join the Founding Cohort — £399</a>
+        <div class="pricing-card__urgency">This price is for the founding cohort only. It closes when spots are filled or on March 18, whichever comes first.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GUARANTEE -->
+<section class="guarantee">
+  <div class="container">
+    <div class="guarantee__icon">🛡️</div>
+    <h2 class="guarantee__title">The "System or Refund" Guarantee</h2>
+    <p class="guarantee__text">Show up to all 5 sessions. Do the work. Use the templates. If you don't have a completed, documented system by the end, email me within 7 days of the final session and I'll refund your £399.</p>
+    <p class="guarantee__text">I'm not asking you to trust the course. I'm asking you to trust the process. If you put the hours in and it doesn't deliver, you shouldn't pay for it.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="container">
+    <p class="prehead">Questions</p>
+    <h2 class="heading-lg" style="margin-bottom: 40px;"><em>Everything you need to know.</em></h2>
+
+    <div class="faq__list">
+      <div class="faq-item">
+        <button class="faq-item__question" aria-expanded="false">
+          <span>Do I need coding skills or technical experience?</span>
+          <span class="faq-item__icon">+</span>
+        </button>
+        <div class="faq-item__answer">
+          <p>No. You'll type plain English prompts. If you can write a sentence describing what you're looking for, you can do this.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-item__question" aria-expanded="false">
+          <span>What if I can't make every live session?</span>
+          <span class="faq-item__icon">+</span>
+        </button>
+        <div class="faq-item__answer">
+          <p>Every session is recorded and available from the course portal. Live is better (you can ask questions in real time), but the recordings cover everything.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-item__question" aria-expanded="false">
+          <span>Is this for betting, trading, or both?</span>
+          <span class="faq-item__icon">+</span>
+        </button>
+        <div class="faq-item__answer">
+          <p>Both. The system-building process works the same way whether you're placing pre-match bets or trading on Betfair. You'll build a system that fits how you operate.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-item__question" aria-expanded="false">
+          <span>Which FTS subscription do I need?</span>
+          <span class="faq-item__icon">+</span>
+        </button>
+        <div class="faq-item__answer">
+          <p>An active FTS Ultimate or FTS Advanced subscription. The course uses your FTS data directly. There's no point attending without it.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-item__question" aria-expanded="false">
+          <span>What AI tool do I need?</span>
+          <span class="faq-item__icon">+</span>
+        </button>
+        <div class="faq-item__answer">
+          <p>Claude by Anthropic. Both the free and paid versions work for what we're doing. I'll walk you through setting it up in Session 1.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-item__question" aria-expanded="false">
+          <span>What happens after the 90 days of support?</span>
+          <span class="faq-item__icon">+</span>
+        </button>
+        <div class="faq-item__answer">
+          <p>You'll have your completed system, all the templates and prompts, and access to every recording through the course portal. The 90-day group helps you through the first months of running it live. After that, you've got everything you need.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-item__question" aria-expanded="false">
+          <span>Will there be another cohort?</span>
+          <span class="faq-item__icon">+</span>
+        </button>
+        <div class="faq-item__answer">
+          <p>Likely there will be, but probably without full access to me as a sounding board. The founding member price won't be repeated either. If you want a working system before this season ends, this is your window.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <div class="container">
+    <p class="final-cta__headline">A finished, tested system in 10 days. Built from your FTS data. Using AI.</p>
+    <p class="final-cta__sub">Founding cohort. Limited places. Closes March 18.</p>
+    <a href="#pricing" class="btn btn--gold">Join the Founding Cohort — £399</a>
+
+    <div class="hero__details" style="margin-top: 40px;">
+      <span class="hero__detail"><span class="hero__detail-icon">🔴</span> Live online, easy to access</span>
+      <span class="hero__detail"><span class="hero__detail-icon">🎬</span> Every session recorded</span>
+      <span class="hero__detail"><span class="hero__detail-icon">📅</span> Feedback session 24th April</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <p class="footer__text">© 2026 FTS Income. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+// FAQ Accordion
+document.querySelectorAll('.faq-item__question').forEach(button => {
+  button.addEventListener('click', () => {
+    const item = button.parentElement;
+    const isOpen = item.classList.contains('is-open');
+
+    // Close all
+    document.querySelectorAll('.faq-item').forEach(i => {
+      i.classList.remove('is-open');
+      i.querySelector('.faq-item__question').setAttribute('aria-expanded', 'false');
+    });
+
+    // Open clicked (if it wasn't already open)
+    if (!isOpen) {
+      item.classList.add('is-open');
+      button.setAttribute('aria-expanded', 'true');
+    }
+  });
+});
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+
+</body>
+</html>
